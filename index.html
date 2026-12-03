@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f5f7fb" />
+  <title>ClassHub — Manajemen Kelas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loginScreen" class="login-screen">
+    <div class="login-art">
+      <div class="brand brand-light"><span class="brand-mark">C</span><span>class<span class="brand-accent">hub</span></span></div>
+      <div class="art-copy">
+        <span class="eyebrow">YOUR CLASS, IN SYNC</span>
+        <h1>Belajar lebih teratur.<br><em>Kolaborasi tanpa ribet.</em></h1>
+        <p>Satu ruang untuk jadwal, tugas, kehadiran, dan seluruh aktivitas kelas.</p>
+      </div>
+      <div class="art-bottom"><span>●</span> Ruang belajar yang lebih terhubung</div>
+        <div class="decor decor-one"></div><div class="decor decor-two"></div>
+    </div>
+    <div class="login-panel">
+      <div class="login-box">
+        <div class="brand login-brand"><span class="brand-mark">C</span><span>class<span class="brand-accent">hub</span></span></div>
+        <span class="eyebrow muted">SELAMAT DATANG KEMBALI</span>
+        <h2>Masuk ke ruang kelasmu</h2>
+        <p class="subtle">Gunakan akun demo untuk menjelajahi ClassHub.</p>
+        <form id="loginForm">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" value="admin@classhub.demo" required />
+          <label for="loginPassword">Password</label>
+          <div class="password-wrap"><input id="loginPassword" type="password" value="classhub123" required /><button type="button" class="password-toggle" id="togglePassword">Lihat</button></div>
+          <button class="btn btn-primary btn-full" type="submit">Masuk ke dashboard <span>→</span></button>
+        </form>
+        <div class="demo-accounts">
+          <div class="demo-title">AKUN DEMO</div>
+          <button type="button" class="demo-account" data-demo="admin"><span class="avatar avatar-purple">A</span><span><b>Administrator</b><small>admin@classhub.demo</small></span><span class="demo-arrow">↗</span></button>
+          <button type="button" class="demo-account" data-demo="student"><span class="avatar avatar-blue">R</span><span><b>Mahasiswa</b><small>raka@classhub.demo</small></span><span class="demo-arrow">↗</span></button>
+        </div>
+        <p class="login-note">Demo lokal · Data tersimpan di browser perangkat ini</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand"><span class="brand-mark">C</span><span>class<span class="brand-accent">hub</span></span></div>
+        <button class="icon-btn mobile-close" id="closeSidebar" aria-label="Tutup menu">×</button>
+      </div>
+      <div class="workspace"><div class="workspace-icon">MI</div><div><b>Manajemen Informatika</b><small>Workspace kelas</small></div><span class="chevron">⌄</span></div>
+      <div class="nav-label">MENU UTAMA</div>
+      <nav class="nav-list">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">▦</span>Ringkasan</button>
+        <button class="nav-item" data-page="classes"><span class="nav-icon">▤</span>Kelas</button>
+        <button class="nav-item" data-page="assignments"><span class="nav-icon">▧</span>Tugas <span class="nav-count" id="taskNavCount">3</span></button>
+        <button class="nav-item" data-page="attendance"><span class="nav-icon">◷</span>Absensi</button>
+        <button class="nav-item" data-page="schedule"><span class="nav-icon">▦</span>Jadwal</button>
+        <button class="nav-item" data-page="announcements"><span class="nav-icon">◉</span>Pengumuman</button>
+      </nav>
+      <div class="nav-label admin-only">ADMINISTRASI</div>
+      <nav class="nav-list admin-only">
+        <button class="nav-item" data-page="users"><span class="nav-icon">♙</span>Pengguna</button>
+        <button class="nav-item" data-page="logs"><span class="nav-icon">≋</span>Activity log</button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-help"><div class="help-icon">✦</div><b>Butuh bantuan?</b><p>Temukan panduan singkat penggunaan ClassHub.</p><button id="helpBtn">Lihat panduan <span>→</span></button></div>
+      <div class="sidebar-profile">
+        <div class="avatar avatar-purple" id="sideAvatar">A</div><div class="profile-info"><b id="sideName">Administrator</b><small id="sideRole">Admin</small></div>
+        <button class="icon-btn" id="logoutBtn" title="Keluar">↪</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="top-left"><button class="icon-btn menu-toggle" id="menuToggle">☰</button><div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumbPage">Ringkasan</b></div></div>
+        <div class="top-actions">
+          <div class="search-box"><span>⌕</span><input id="globalSearch" placeholder="Cari sesuatu..." /><kbd>⌘ K</kbd></div>
+          <button class="icon-btn notification-btn" id="notificationBtn" title="Notifikasi">♧<i></i></button>
+          <button class="icon-btn theme-toggle" id="themeToggle" title="Ganti tema">☾</button>
+          <div class="top-avatar" id="topAvatar">A</div>
+        </div>
+      </header>
+      <div class="page-content" id="pageContent"></div>
+      <footer class="footer"><span>© 2026 ClassHub</span><span>Ruang kelas digital yang lebih teratur.</span></footer>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" id="modal"></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
